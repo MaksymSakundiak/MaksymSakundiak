@@ -43,6 +43,16 @@ const FEATURES: Record<string, Feature> = {
     ],
     visual: { kind: "picture", picture: "house" },
   },
+  quickhands: {
+    name: "QuickHands",
+    role: "Web developer",
+    what: "I designed and built the website of a handyman business connected to Dazzling Clean.",
+    details: [
+      "Built with Next.js and TypeScript, with 23 service pages across five categories.",
+      "Visitors compare services and starting prices, then ask for a free quote.",
+    ],
+    visual: { kind: "picture", picture: "hammer" },
+  },
   "anti-cheat": {
     name: "chess-anti-cheat",
     what: "Spots engine use on Lichess from how long a player thinks and how good each move is.",

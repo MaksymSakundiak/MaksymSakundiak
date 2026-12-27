@@ -10,7 +10,7 @@
   </a>
 </div>
 
-I'm a first-year computer science student in Waterloo's co-op program, looking for a **software or machine learning internship for summer 2027**. I've been building for real users since 2024: first an online chess platform, then a local business that takes its bookings through my site.
+I'm a first-year computer science student in Waterloo's co-op program, looking for a **software or machine learning internship for summer 2027**. I've been building for real users since 2024: first an online chess platform, then the websites of two local businesses.
 
 Ask me about TypeScript, React, TensorFlow, model evaluation, Racket or lambda calculus.
 
@@ -39,6 +39,18 @@ Ask me about TypeScript, React, TensorFlow, model evaluation, Racket or lambda c
       <source media="(prefers-color-scheme: dark)" srcset="assets/dazzling-clean-phone-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/dazzling-clean-phone-light.svg">
       <img src="assets/dazzling-clean-light.svg" alt="Dazzling Clean. Web developer, 2025 to now. I designed, built and maintain the website of a cleaning company in Mississauga. Customers choose a service and a date, and the booking goes straight to the business. I work directly with the owner, from gathering requirements to deployment and support.">
+    </picture>
+  </a>
+</div>
+<br>
+<div>
+  <a href="https://handyman.dzzlcl.com">
+    <picture>
+      <source media="(min-width: 1000px) and (prefers-color-scheme: dark)" srcset="assets/quickhands-dark.svg">
+      <source media="(min-width: 1000px) and (prefers-color-scheme: light)" srcset="assets/quickhands-light.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/quickhands-phone-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/quickhands-phone-light.svg">
+      <img src="assets/quickhands-light.svg" alt="QuickHands. Web developer. I designed and built the website of a handyman business connected to Dazzling Clean. Built with Next.js and TypeScript, with 23 service pages across five categories. Visitors compare services and starting prices, then ask for a free quote.">
     </picture>
   </a>
 </div>
