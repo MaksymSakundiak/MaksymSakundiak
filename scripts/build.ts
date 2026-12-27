@@ -5,8 +5,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { phoneBanner, wideBanner } from "./lib/banner.ts";
 import type { Words } from "./lib/banner.ts";
-import { button, leadCard, smallCard } from "./lib/projects.ts";
-import type { Lead, Project } from "./lib/projects.ts";
+import { pathCard, skillsCard } from "./lib/boards.ts";
+import type { Skill, Year } from "./lib/boards.ts";
+import { button, featureCard, projectCard } from "./lib/projects.ts";
+import type { Feature, Project } from "./lib/projects.ts";
 import { themes } from "./lib/theme.ts";
 import { checkTour } from "./lib/tour.ts";
 
@@ -19,17 +21,43 @@ const BANNER: Words = {
   ],
 };
 
-const LEAD: Lead = {
-  name: "chess-anti-cheat",
-  what: "Spots engine use on Lichess from how long a player thinks and how good each move is.",
-  details: [
-    "A TensorFlow model, tested on 505 players it had never seen. Average AUC of 0.88 across three splits.",
-    "I also found and fixed a data leak: flagged players’ games are analysed more often, which gave the answer away.",
-  ],
-  results: [
-    { count: 67, claim: "Catches 67 of 100", of: "cheaters", good: true },
-    { count: 9, claim: "Wrongly flags 9 of 100", of: "honest players", good: false },
-  ],
+const FEATURES: Record<string, Feature> = {
+  chessnode: {
+    name: "ChessNode",
+    plain: true,
+    role: "Software development contributor, June 2024 to now",
+    what: "I help build and maintain an online chess platform with more than 89,000 players.",
+    details: [
+      "Built the digital wallet and rewards calculator in TypeScript, and connected the game to MetaMask and Trust Wallet.",
+      "Tracked down and fixed bugs in premoves, pawn promotion and the game clock.",
+    ],
+    visual: { kind: "count", count: 89, claim: "89,000+ players", of: "One square for every 1,000" },
+  },
+  "dazzling-clean": {
+    name: "Dazzling Clean",
+    role: "Web developer, 2025 to now",
+    what: "I designed, built and maintain the website of a cleaning company in Mississauga.",
+    details: [
+      "Customers choose a service and a date, and the booking goes straight to the business.",
+      "I work directly with the owner, from gathering requirements to deployment and support.",
+    ],
+    visual: { kind: "picture", picture: "house" },
+  },
+  "anti-cheat": {
+    name: "chess-anti-cheat",
+    what: "Spots engine use on Lichess from how long a player thinks and how good each move is.",
+    details: [
+      "A TensorFlow model, tested on 505 players it had never seen. Average AUC of 0.88 across three splits.",
+      "I also found and fixed a data leak: flagged players’ games are analysed more often, which gave the answer away.",
+    ],
+    visual: {
+      kind: "results",
+      results: [
+        { count: 67, claim: "Catches 67 of 100", of: "cheaters", good: true },
+        { count: 9, claim: "Wrongly flags 9 of 100", of: "honest players", good: false },
+      ],
+    },
+  },
 };
 
 const PROJECTS: Record<string, Project> = {
@@ -43,12 +71,25 @@ const PROJECTS: Record<string, Project> = {
     what: "A React app that proves a Lichess account is yours, with OAuth 2.0 and PKCE. Built for ChessNode.",
     picture: "verified",
   },
-  "dazzling-clean": {
-    name: "Dazzling Clean",
-    what: "The live website and booking form for a cleaning company in Mississauga.",
-    picture: "house",
-  },
 };
+
+const SKILLS: Skill[] = [
+  { piece: "r", name: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "Racket", "C (learning now)"] },
+  { piece: "n", name: "Web", items: ["React", "Next.js", "Node.js", "FastAPI", "REST APIs"] },
+  { piece: "q", name: "Machine learning", items: ["TensorFlow", "PyTorch", "Model evaluation"] },
+  { piece: "b", name: "Data and cloud", items: ["PostgreSQL, MySQL", "MongoDB", "AWS, Google Cloud", "Docker", "Git, GitHub"] },
+];
+
+/** The last year is where the pawn promotes, and the one before it is now. */
+const YEARS: Year[] = [
+  { year: "2021", events: "Helped run a chess tournament as assistant arbiter" },
+  { year: "2022", events: "Won the Ternopil Oblast under-18 chess title" },
+  { year: "2023", events: "First of three years on the honour roll" },
+  { year: "2024", events: "Joined ChessNode. Volunteered at the FIDE Candidates" },
+  { year: "2025", events: "Launched Dazzling Clean. Reached a 2107 rating" },
+  { year: "2026", events: "Started at Waterloo with a President’s Scholarship" },
+  { year: "2027", events: "Summer internship, maybe with you?" },
+];
 
 checkTour();
 const assets = new URL("../assets/", import.meta.url);
@@ -58,11 +99,18 @@ for (const theme of themes) {
   const save = (name: string, svg: string) => writeFileSync(new URL(`${name}-${theme.name}.svg`, assets), svg);
   save("banner", wideBanner(theme, BANNER));
   save("banner-phone", phoneBanner(theme, BANNER));
-  save("anti-cheat", leadCard(theme, LEAD, "wide"));
-  save("anti-cheat-phone", leadCard(theme, LEAD, "phone"));
+  for (const [name, feature] of Object.entries(FEATURES)) {
+    save(name, featureCard(theme, feature, "wide"));
+    save(`${name}-phone`, featureCard(theme, feature, "phone"));
+  }
   Object.entries(PROJECTS).forEach(([name, project], i, all) => {
-    save(name, smallCard(theme, project, i < all.length - 1 ? 22 : 0));
+    save(name, projectCard(theme, project, "wide", i < all.length - 1 ? 31 : 0));
+    save(`${name}-phone`, projectCard(theme, project, "phone"));
   });
+  save("skills", skillsCard(theme, SKILLS, "wide"));
+  save("skills-phone", skillsCard(theme, SKILLS, "phone"));
+  save("path", pathCard(theme, YEARS, "wide"));
+  save("path-phone", pathCard(theme, YEARS, "phone"));
   save("email", button(theme, "Email me", true));
   save("linkedin", button(theme, "LinkedIn", false));
 }

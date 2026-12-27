@@ -5,10 +5,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { Chess } from "chess.js";
 import type { Square } from "chess.js";
-import { image, square } from "./lib/svg.ts";
-import { themes } from "./lib/theme.ts";
+import { image, man, square } from "./lib/svg.ts";
+import { BOARD, themes } from "./lib/theme.ts";
 import type { Theme } from "./lib/theme.ts";
-import { measure, piece } from "./lib/type.ts";
+import { measure } from "./lib/type.ts";
 
 type Puzzle = { id: string; fen: string; solution: string[]; themes: string[]; lastMove?: string };
 
@@ -51,15 +51,13 @@ function draw(theme: Theme, game: Chess, lastMove = ""): string {
       const file = "abcdefgh"[flip ? 7 - col : col];
       const rank = String(flip ? row + 1 : 8 - row);
       const moved = [lastMove.slice(0, 2), lastMove.slice(2, 4)].includes(file + rank);
-      squares += square(x, y, cell, (moved ? theme.lastMove : theme.puzzle)[(row + col) % 2]);
+      squares += square(x, y, cell, (moved ? BOARD.moved : BOARD)[(row + col) % 2 ? "dark" : "light"]);
       if (col === 0) squares += pen.text(rank, 0, y + cell / 2 + 3.8, theme.muted, label);
       if (row === 7) squares += pen.text(file, x + (cell - measure(file, label)) / 2, 294, theme.muted, label);
-      const man = game.get(`${file}${rank}` as Square);
-      if (!man) continue;
-      const [fill, edge, width] = man.color === "w" ? ["#ffffff", "#1f2328", 2.4] : ["#1f2328", "#ffffff", 1.4];
-      pieces += `<path d="${piece(man.type, x + cell / 2, y + cell / 2, 34)}" fill="${fill}" stroke="${edge}" stroke-width="${width}"/>`;
+      const here = game.get(`${file}${rank}` as Square);
+      if (here) pieces += man(here.type, here.color, x + cell / 2, y + cell / 2, 34);
     }
-    return `${squares}<g paint-order="stroke" stroke-linejoin="round">${pieces}</g>`;
+    return squares + pieces;
   });
 }
 

@@ -1,4 +1,5 @@
 import { image, square } from "./svg.ts";
+import { BOARD } from "./theme.ts";
 import type { Theme } from "./theme.ts";
 import { STOPS, TOUR } from "./tour.ts";
 import { CAP_HEIGHT, measure, piece } from "./type.ts";
@@ -32,10 +33,10 @@ function board(pen: Pen, theme: Theme, { x, y, pitch, cell }: Grid, fade: number
   STOPS.forEach(({ row, col }, i) => {
     const isLight = (row + col) % 2 === 0;
     const number = String(TOUR[row][col]);
-    const ink = isLight ? theme.board.onLight : theme.board.onDark;
+    const ink = isLight ? BOARD.onLight : BOARD.onDark;
     empties += square(left(col), top(row), cell, theme.empty);
     visited += `<g class="s" style="animation-delay:${landing[i].toFixed(2)}s">`;
-    visited += square(left(col), top(row), cell, isLight ? theme.board.light : theme.board.dark);
+    visited += square(left(col), top(row), cell, isLight ? BOARD.light : BOARD.dark);
     if (i < 63) {
       const numberX = left(col) + (cell - measure(number, numeral)) / 2;
       visited += pen.text(number, numberX, top(row) + (cell + numeral.size * CAP_HEIGHT) / 2, ink, numeral);
@@ -45,11 +46,10 @@ function board(pen: Pen, theme: Theme, { x, y, pitch, cell }: Grid, fade: number
 
   const last = STOPS[63];
   const knight = piece("n", left(last.col) + cell / 2, top(last.row) + cell / 2, cell * 1.14);
-  const edge = theme.name === "light" ? "#1f2328" : "#0d1117";
   return (
     empties +
     visited +
-    `<path class="k" d="${knight}" fill="#fff" stroke="${edge}" stroke-width="${(cell * 0.075).toFixed(1)}" paint-order="stroke" stroke-linejoin="round"/>`
+    `<path class="k" d="${knight}" fill="#fff" stroke="#1f2328" stroke-width="${(cell * 0.075).toFixed(1)}" paint-order="stroke" stroke-linejoin="round"/>`
   );
 }
 
