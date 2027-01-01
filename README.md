@@ -102,19 +102,19 @@ A pawn that crosses the whole board can become a queen. Mine has one square to g
 ## Your move
 
 <div>
-  <a href="https://lichess.org/training/eHjBk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/puzzle-dark.svg"><img src="assets/puzzle-light.svg" align="left" alt="Today's chess puzzle"></picture></a>
+  <a href="https://lichess.org/training/XNDYY"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/puzzle-dark.svg"><img src="assets/puzzle-light.svg" align="left" alt="Today's chess puzzle"></picture></a>
 </div>
 
 I'm&nbsp;rated&nbsp;2107&nbsp;by&nbsp;the Chess Federation of Canada, and I captained my school team to 3rd place in 2025 and 2nd in 2026. So my profile comes with homework: a new Lichess puzzle every day.
 
 <!-- puzzle -->
-**Black to play. Find the best move.**
+**White to play and mate in three.**
 
 <details>
 <summary>Show the solution</summary>
 <br>
 
-`1... a6 2. Kf2 Kf4 3. Ke2 Kg3`
+`1. b3+ Kc5 2. b4+ Kc4 3. Qd3#`
 </details>
 <!-- /puzzle -->
 
